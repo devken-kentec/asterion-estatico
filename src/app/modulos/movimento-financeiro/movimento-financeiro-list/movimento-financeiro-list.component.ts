@@ -77,8 +77,6 @@ export class MovimentoFinanceiroListReceitaComponent {
     );
   }
 
-  
-
   public listarReceitas(){
     this.movimentoFinanceiroService.listarMovimentoFinanceiroReceita().pipe(take(1)).subscribe(
       res => {
@@ -89,8 +87,6 @@ export class MovimentoFinanceiroListReceitaComponent {
       }
     )
   }
-
-
 
   public mostrarResulatado(valorReceita: number, valorDespesa: number): number {
     return valorReceita - valorDespesa;
