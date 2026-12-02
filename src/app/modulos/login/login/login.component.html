@@ -1,73 +1,70 @@
-@if(normal){
-<div class="col-12 col-md-12" style="margin-top: 250px;">
-    <div class="col-12 col-md-12 d-flex justify-content-center" style="font-weight: bold;">
-        Faça seu Login aqui!
-    </div> 
-    <hr>
-    <div class="row col-12 col-md-12 d-flex justify-content-center">
-        <div class="form-group col-md-4">
-            <label for="email">Email:</label>
-            <input id="email" type="text" class="form-control" [(ngModel)]="email">
-        </div>
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="login-brand" aria-hidden="true">
+      <span class="brand-mark">ASTERION</span>
     </div>
-    <div class="row col-12 col-md-12 d-flex justify-content-center">
-        <div class="form-group col-md-4">
-            <label for="senha">Senha:</label>
-            <input id="senha" type="password" class="form-control" [(ngModel)]="senha" maxlength="8">
-        </div>
-    </div>
-    <div class="col-12 col-md-12 d-flex justify-content-center" style="font-weight: bold;">
-        <a class="recupera-senha" (click)="recuperarSenha()" 
-           style="color: cornflowerblue !important; cursor: pointer;"  
-           onmouseenter="this.style.textDecoration='underline'"
-           onmouseleave="this.style.textDecoration='none'"
-           >Esqueceu a Senha!</a>        
-    </div> 
-    <hr>
-    <div class="row col-12 col-md-12 d-flex justify-content-center">
-        <div class="col-md-6">
-            <button class="btn btn-success btn-block" (click)="logarUser()">
-                Entrar
-            </button>
-        </div>
-    </div>
-</div>  
-} @else {
-<div class="col-12 col-md-12" style="margin-top: 250px;">
-        <div class="col-12 col-md-12 d-flex justify-content-center" style="font-weight: bold;">
-            Recupere sua Senha.
-        </div> 
-        <hr>
-        <div class="row col-12 col-md-12 d-flex justify-content-center">
-            <div class="form-group col-md-4">
-                <label for="email">Email:</label>
-                <input id="email" type="text" class="form-control" [(ngModel)]="emailR">
-            </div>
-        </div>
-        <div class="row col-12 col-md-12 d-flex justify-content-center">
-            <div class="form-group col-md-4">
-                <label for="senha">Nova Senha:</label>
-                <input id="senha" type="password" class="form-control" [(ngModel)]="senhaR1" maxlength="8">
-            </div>
-        </div>
-        <div class="row col-12 col-md-12 d-flex justify-content-center">
-            <div class="form-group col-md-4">
-                <label for="senha">Confirmar Senha:</label>
-                <input id="senha" type="password" class="form-control" (input)="testarSenha()" [(ngModel)]="senhaR2" maxlength="8">
-            </div>
-        </div>
-        @if(submeter){
-            <div class="row col-12 col-md-12 d-flex justify-content-center">
-                As Senhas estão corretas, agora e só enviar!
-            </div>
-        }
-    <hr>
-     <div class="row col-12 col-md-12 d-flex justify-content-center">
-        <div class="col-md-6">
-            <button class="btn btn-success btn-block">
-                Submeter
-            </button>
-        </div>
-    </div>
-</div>
-}
+
+    @if (normal) {
+      <div class="login-content">
+        <p class="eyebrow">Bem-vindo de volta</p>
+        <h1 id="login-title">Acesse sua conta</h1>
+        <p class="login-description">Entre com seus dados para continuar.</p>
+
+        <form class="login-form" (submit)="$event.preventDefault(); logarUser()">
+          <div class="form-field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email"
+                   placeholder="voce@exemplo.com" [(ngModel)]="email">
+          </div>
+
+          <div class="form-field">
+            <label for="login-senha">Senha</label>
+            <input id="login-senha" name="senha" type="password" autocomplete="current-password"
+                   placeholder="Digite sua senha" maxlength="8" [(ngModel)]="senha">
+          </div>
+
+          <div class="form-options">
+            <span>Protegemos seus dados com segurança.</span>
+            <button class="text-button" type="button" (click)="recuperarSenha()">Esqueceu a senha?</button>
+          </div>
+
+          <button class="primary-button" type="submit">Entrar na conta</button>
+        </form>
+      </div>
+    } @else {
+      <div class="login-content">
+        <p class="eyebrow">Recuperação de acesso</p>
+        <h1 id="login-title">Crie uma nova senha</h1>
+        <p class="login-description">Informe seu email e escolha uma senha de até 8 caracteres.</p>
+
+        <form class="login-form" (submit)="$event.preventDefault()">
+          <div class="form-field">
+            <label for="recovery-email">Email</label>
+            <input id="recovery-email" name="emailR" type="email" autocomplete="email"
+                   placeholder="voce@exemplo.com" [(ngModel)]="emailR">
+          </div>
+
+          <div class="form-field">
+            <label for="nova-senha">Nova senha</label>
+            <input id="nova-senha" name="senhaR1" type="password" autocomplete="new-password"
+                   placeholder="Até 8 caracteres" maxlength="8" [(ngModel)]="senhaR1">
+          </div>
+
+          <div class="form-field">
+            <label for="confirmar-senha">Confirmar senha</label>
+            <input id="confirmar-senha" name="senhaR2" type="password" autocomplete="new-password"
+                   placeholder="Repita sua senha" maxlength="8" (input)="testarSenha()" [(ngModel)]="senhaR2">
+          </div>
+
+          @if (submeter) {
+            <p class="success-message" role="status">As senhas estão corretas. Agora é só enviar!</p>
+          }
+
+          <button class="primary-button" type="submit">Enviar nova senha</button>
+          <button class="back-button" type="button" (click)="recuperarSenha()">Voltar para o login</button>
+        </form>
+      </div>
+    }
+  </section>
+  <p class="page-caption">Asterion <span>·</span> Seu espaço de gestão</p>
+</main>

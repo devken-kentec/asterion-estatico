@@ -1,14 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { take } from 'rxjs';
 import { DescricaoReceita } from '../../../domain/descricao-receita.domain';
 import { ReceitaService } from '../receita.service';
-import { take } from 'rxjs';
 
 @Component({
   selector: 'app-receita-list',
-  imports: [
-   
-  ],
+  imports: [RouterLink],
   templateUrl: './receita-list.component.html',
   styleUrl: './receita-list.component.css'
 })
@@ -20,17 +18,17 @@ export class ReceitaListComponent {
 
   public listaDescricoesReceita: DescricaoReceita[] = [];
 
-    public ngOnInit(): void {
-      
-    }
-  
-    public editar(id: number){
-        this.router.navigate(["editar", id], { relativeTo: this.route });
-    }
-    
-    public listarReceita(): void {
-      this.receitaService.listarReceita().pipe(take(1)).subscribe((res: DescricaoReceita[]) => {
-        this.listaDescricoesReceita = res;
-      });
-    }
+  public ngOnInit(): void {
+    this.listarReceita();
+  }
+
+  public editar(id: number): void {
+    this.router.navigate(['editar', id], { relativeTo: this.route });
+  }
+
+  public listarReceita(): void {
+    this.receitaService.listarReceita().pipe(take(1)).subscribe((res: DescricaoReceita[]) => {
+      this.listaDescricoesReceita = res;
+    });
+  }
 }

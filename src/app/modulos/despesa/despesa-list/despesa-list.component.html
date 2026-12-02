@@ -8,12 +8,12 @@
 <div class="row mb-4">
 <div class="col-md">
     <h1 class="h5 border-left pl-2">
-         Lista de Periódos
+         Lista de Despesas
     </h1>
 </div>
     <div class="col-md-12 col-lg-12 col-xl-12 d-flex justify-content-end">
         <button routerLink="new" class="btn btn-primary float-right">
-        <i class="fas fa-user-plus"></i> Nova Receita
+        <i class="fas fa-user-plus"></i> Nova Despesa
         </button>
     </div>
 </div>
@@ -23,7 +23,7 @@
       <thead>
         <tr class="bg-dark text-light">
           <th>ID</th>
-          <th>Mês/Ano</th>
+          <th>Descrição</th>
           <th>Status</th>
           <th>Ações</th>
         </tr>
@@ -43,11 +43,13 @@
           </td>
         </tr>
       } @empty {
-        <div class="d-flex justify-content-center mt-3 ml-5">
-          <div class="alert alert-warning" style="width: 800px;" role="alert">
-            A lista de raças esta vazia!
-          </div>
-        </div>
+        <tr>
+          <td colspan="4">
+            <div class="alert alert-warning text-center mt-3" role="status">
+              A lista de despesas está vazia!
+            </div>
+          </td>
+        </tr>
       }
       </tbody>
     </table>
