@@ -8,7 +8,8 @@ import { ReceitaService } from '../receita.service';
   selector: 'app-receita-list',
   imports: [RouterLink],
   templateUrl: './receita-list.component.html',
-  styleUrl: './receita-list.component.css'
+  styleUrl: './receita-list.component.css',
+  preserveWhitespaces: true
 })
 export class ReceitaListComponent {
 

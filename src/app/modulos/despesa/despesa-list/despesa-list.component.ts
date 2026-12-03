@@ -10,7 +10,8 @@ import { DescricaoDespesa } from '../../../domain/descricao-despesa.domain';
       RouterLink
   ],
   templateUrl: './despesa-list.component.html',
-  styleUrl: './despesa-list.component.css'
+  styleUrl: './despesa-list.component.css',
+  preserveWhitespaces: true
 })
 export class DespesaListComponent {
 
