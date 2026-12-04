@@ -39,11 +39,9 @@ export class MovimentoFinanceiroListReceitaComponent {
   }
 
   public editar(id: number){
-
   }
 
   public recuperarDados(lista: any){
-
   }
 
   public mostrarReceita(){
