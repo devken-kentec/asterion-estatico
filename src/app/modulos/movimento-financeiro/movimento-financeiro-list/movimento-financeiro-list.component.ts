@@ -67,7 +67,6 @@ export class MovimentoFinanceiroListReceitaComponent {
     this.mostrarListaDespesa = false;    
     this.mostrarListaResultado =  true;
     this.listarReceitas();
-
   }
 
   public listaAvancada(): void {

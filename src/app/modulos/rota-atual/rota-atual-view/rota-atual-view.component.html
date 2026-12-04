@@ -1,0 +1,76 @@
+<main class="current-route-page">
+  <header class="page-heading">
+    <span class="eyebrow">NAVEGAÇÃO</span>
+    <h1>Para onde vamos?</h1>
+    <p>Use sua localização atual como ponto A e informe o destino.</p>
+  </header>
+
+  <section class="route-card" aria-labelledby="route-title">
+    <div class="card-heading">
+      <div class="heading-icon" aria-hidden="true">⌖</div>
+      <div>
+        <h2 id="route-title">Monte seu trajeto</h2>
+        <p>O dispositivo atualiza sua posição enquanto a página estiver aberta.</p>
+      </div>
+    </div>
+
+    <div class="origin-panel">
+      <div class="origin-dot" aria-hidden="true"></div>
+      <div class="origin-copy">
+        <strong>Ponto A · Minha localização</strong>
+        @if (localizacao) {
+          <span>{{ localizacao.latitude | number:'1.5-5' }}, {{ localizacao.longitude | number:'1.5-5' }} · precisão aproximada de {{ localizacao.precisao | number:'1.0-0' }} m</span>
+        } @else {
+          <span>Ative a localização para definir o ponto de partida.</span>
+        }
+      </div>
+      <button class="location-button" type="button" (click)="iniciarLocalizacao()" [disabled]="buscandoLocalizacao">
+        {{ localizacao ? 'Atualizar posição' : 'Usar minha localização' }}
+      </button>
+    </div>
+
+    <div class="destination-field">
+      <label for="destino">Ponto B · Destino</label>
+      <input id="destino" name="destino" [(ngModel)]="destino" (ngModelChange)="atualizarRotaSePronta()"
+        placeholder="Digite endereço, estabelecimento ou cidade" autocomplete="street-address">
+    </div>
+
+    @if (mensagem) {
+      <p class="status-message" role="status">{{ mensagem }}</p>
+    }
+    @if (erro) {
+      <p class="error-message" role="alert">{{ erro }}</p>
+    }
+
+    <div class="form-actions">
+      <button class="submit-button" type="button" (click)="calcularRota()" [disabled]="!localizacao || !destino.trim()">
+        Traçar rota
+      </button>
+    </div>
+  </section>
+
+  @if (mapaUrl) {
+    <section class="result-card" aria-live="polite">
+      <div class="result-heading">
+        <div>
+          <span class="eyebrow">ROTA ATUAL</span>
+          <h2>Minha localização <span aria-hidden="true">→</span> {{ destino }}</h2>
+        </div>
+        <a class="navigation-link" [href]="navegacaoUrl" target="_blank" rel="noopener noreferrer">Iniciar navegação ↗</a>
+      </div>
+      <div class="map-frame">
+        <iframe [src]="mapaUrl" title="Mapa da rota da localização atual até o destino"
+          referrerpolicy="no-referrer-when-downgrade" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <p class="map-note">A posição pode variar conforme o sinal do GPS. A navegação detalhada abre no Google Maps.</p>
+    </section>
+  } @else {
+    <section class="map-placeholder" aria-label="Prévia do mapa">
+      <div>
+        <div class="route-symbol" aria-hidden="true"><span>●</span><i></i><b>●</b></div>
+        <h2>Seu trajeto aparecerá aqui</h2>
+        <p>Ative a localização e digite o destino para visualizar a rota.</p>
+      </div>
+    </section>
+  }
+</main>

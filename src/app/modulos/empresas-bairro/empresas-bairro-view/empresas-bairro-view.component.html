@@ -1,0 +1,89 @@
+<main class="business-page">
+  <header class="page-heading">
+    <span class="eyebrow">BUSCA LOCAL</span>
+    <h1>Empresas perto de você</h1>
+    <p>Escolha um bairro e encontre estabelecimentos mapeados na região.</p>
+  </header>
+
+  <section class="search-card" aria-labelledby="search-title">
+    <div class="card-heading">
+      <div class="heading-icon" aria-hidden="true">⌕</div>
+      <div>
+        <h2 id="search-title">O que você está procurando?</h2>
+        <p>Informe bairro e cidade para filtrar os resultados corretamente.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="buscarEmpresas()" #formulario="ngForm">
+      <div class="search-fields">
+        <div class="field">
+          <label for="bairro">Bairro</label>
+          <input id="bairro" name="bairro" [(ngModel)]="bairro" required placeholder="Ex.: Residencial Tempo Novo">
+        </div>
+        <div class="field">
+          <label for="cidade">Cidade e estado</label>
+          <input id="cidade" name="cidade" [(ngModel)]="cidade" required placeholder="Ex.: Anápolis, GO">
+        </div>
+        <div class="field">
+          <label for="categoria">Tipo de empresa</label>
+          <select id="categoria" name="categoria" [(ngModel)]="categoria">
+            <option value="borracharia">Borracharias</option>
+            <option value="farmacia">Farmácias</option>
+            <option value="restaurante">Restaurantes e lanchonetes</option>
+            <option value="mercado">Mercados</option>
+            <option value="oficina">Oficinas mecânicas</option>
+            <option value="todas">Todas as categorias disponíveis</option>
+          </select>
+        </div>
+      </div>
+
+      @if (erro) {
+        <p class="error-message" role="alert">{{ erro }}</p>
+      }
+
+      <div class="form-actions">
+        <button class="search-button" type="submit" [disabled]="formulario.invalid || carregando">
+          {{ carregando ? 'Buscando empresas…' : 'Buscar empresas' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  @if (carregando) {
+    <div class="status-card" role="status">Localizando o bairro e pesquisando os estabelecimentos no mapa…</div>
+  } @else if (pesquisou) {
+    <section class="results-section" aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <span class="eyebrow">RESULTADOS DA BUSCA</span>
+          <h2>{{ empresas.length }} {{ empresas.length === 1 ? 'empresa encontrada' : 'empresas encontradas' }}</h2>
+          <p class="location-caption">{{ bairroEncontrado }}</p>
+        </div>
+      </div>
+
+      @if (empresas.length) {
+        <div class="business-list">
+          @for (empresa of empresas; track empresa.id) {
+            <article class="business-card">
+              <div class="business-icon" aria-hidden="true">⌂</div>
+              <div class="business-info">
+                <span class="business-category">{{ empresa.categoria }}</span>
+                <h3>{{ empresa.nome }}</h3>
+                <p>{{ empresa.endereco }}</p>
+              </div>
+              <a class="map-link" [href]="'https://www.google.com/maps/search/?api=1&query=' + empresa.latitude + ',' + empresa.longitude"
+                target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Ver ' + empresa.nome + ' no Google Maps'">Ver no mapa ↗</a>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <h3>Nenhuma empresa encontrada nessa busca</h3>
+          <p>O mapa pode não ter estabelecimentos dessa categoria cadastrados para este bairro. Tente outra categoria ou confira a cidade.</p>
+        </div>
+      }
+    </section>
+  }
+
+  <footer class="data-note">Os resultados vêm do OpenStreetMap e dependem dos estabelecimentos cadastrados por colaboradores da comunidade.</footer>
+</main>

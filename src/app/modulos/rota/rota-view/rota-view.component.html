@@ -1,0 +1,71 @@
+<main class="route-page">
+  <header class="page-heading">
+    <span class="eyebrow">PLANEJAMENTO DE VIAGEM</span>
+    <h1>Encontre seu caminho</h1>
+    <p>Informe de onde você vai sair e para onde quer ir.</p>
+  </header>
+
+  <section class="route-card" aria-labelledby="route-form-title">
+    <div class="form-heading">
+      <div class="heading-icon" aria-hidden="true">⌖</div>
+      <div>
+        <h2 id="route-form-title">Sua rota</h2>
+        <p>Preencha os dois endereços para visualizar o trajeto.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="calcularRota()" #formulario="ngForm">
+      <div class="locations">
+        <div class="location-markers" aria-hidden="true">
+          <span class="origin-marker"></span>
+          <span class="marker-line"></span>
+          <span class="destination-marker"></span>
+        </div>
+        <div class="location-fields">
+          <label for="origem">Localização inicial</label>
+          <input id="origem" name="origem" [(ngModel)]="origem" required
+            placeholder="Ex.: Avenida Paulista, São Paulo" autocomplete="street-address">
+
+          <label for="destino">Localização final</label>
+          <input id="destino" name="destino" [(ngModel)]="destino" required
+            placeholder="Ex.: Parque Ibirapuera, São Paulo" autocomplete="street-address">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="clear-button" type="button" (click)="limparRota()">Limpar</button>
+        <button class="submit-button" type="submit" [disabled]="formulario.invalid">
+          <span aria-hidden="true">➤</span> Traçar rota
+        </button>
+      </div>
+    </form>
+  </section>
+
+  @if (rotaCalculada) {
+    <section class="result-card" aria-live="polite">
+      <div class="result-heading">
+        <div>
+          <span class="eyebrow">TRAJETO CALCULADO</span>
+          <h2>{{ origem }} <span aria-hidden="true">→</span> {{ destino }}</h2>
+        </div>
+        <a class="navigation-link" [href]="navegacaoUrl" target="_blank" rel="noopener noreferrer">
+          Abrir navegação <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="map-frame">
+        <iframe [src]="mapaUrl" title="Mapa com a rota entre a origem e o destino"
+          referrerpolicy="no-referrer-when-downgrade" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <p class="map-note">O mapa apresenta o trajeto. Abra a navegação para ver orientações detalhadas e condições atuais.</p>
+    </section>
+  } @else {
+    <section class="map-placeholder" aria-label="Prévia do mapa">
+      <div class="placeholder-content">
+        <div class="map-symbol" aria-hidden="true"><span>●</span><i></i><b>●</b></div>
+        <h2>Seu próximo destino começa aqui</h2>
+        <p>A rota aparecerá neste espaço assim que você informar os endereços.</p>
+      </div>
+      <span class="map-label">MAPA</span>
+    </section>
+  }
+</main>
