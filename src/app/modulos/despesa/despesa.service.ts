@@ -17,4 +17,8 @@ export class DespesaService {
     public listarDespesa(): Observable<DescricaoDespesa[]> {
       return this.http.get<DescricaoDespesa[]>(`${this.api}/despesaAtiva`);
     }
+
+    public inativarDespesa(id: number): Observable<DescricaoDespesa> {
+      return this.http.delete<DescricaoDespesa>(`${this.api}/inativarDespesa/${id}`);
+    }
 }

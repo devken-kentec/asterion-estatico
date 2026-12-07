@@ -14,7 +14,32 @@ export class PeriodoService {
 
   constructor() { }
 
+  public periodoById(id: number): Observable<Periodo> {
+    return this.http.get<Periodo>(`${this.api}/editarPeriodo/${id}`);
+  }
+
   public listarPeriodos(): Observable<Periodo[]> {
     return this.http.get<Periodo[]>(`${this.api}/todosPeriodo`);
   }
+
+  public salvarPerido(post: Periodo): Observable<Periodo> {
+      if(post.id && post.id > 0) {
+        return this.alterarPeriodo(post);
+      } else {
+        return this.cadastrarPeriodo(post);
+      }
+  }
+
+  private cadastrarPeriodo(post: Periodo): Observable<Periodo> {
+    return this.http.post<Periodo>(this.api, post);
+  }
+
+  private alterarPeriodo(post: Periodo): Observable<Periodo> {
+    return this.http.put<Periodo>(`${this.api}`, post);
+  }
+
+  public inativarPeriodo(id: number): Observable<Periodo> {
+    return this.http.delete<Periodo>(`${this.api}/inativarPeriodo/${id}`);
+  }
+
 }

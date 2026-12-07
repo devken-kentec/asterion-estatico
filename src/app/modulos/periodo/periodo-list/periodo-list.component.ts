@@ -3,6 +3,7 @@ import { Periodo } from '../../../domain/periodo.domain';
 import { PeriodoService } from '../periodo.service';
 import { take } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { SharedService } from '../../../../shared/shared.service';
 
 @Component({
   selector: 'app-periodo-list',
@@ -18,20 +19,41 @@ export class PeriodoListComponent {
   private periodoService = inject(PeriodoService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private sharedService = inject(SharedService);
 
   public listaPeriodos: Periodo[] = [];
+
+  public idInativar: number = 0;
 
   public ngOnInit(): void {
     this.listarPeriodos();
   }
 
-  public editar(id: number){
+  public editar(id: number): void {
      this.router.navigate(["editar", id], { relativeTo: this.route });
+  }
+
+  public pegarId(id: number): void {
+    this.idInativar = id;
   }
 
   public listarPeriodos(): void {
     this.periodoService.listarPeriodos().pipe(take(1)).subscribe((res: Periodo[]) => {
       this.listaPeriodos = res;
     });
+  }
+
+  public inativarPeriodo(id: number): void {
+      this.periodoService.inativarPeriodo(id).pipe(take(1)).subscribe({
+         next: (res) => {
+            console.log(res);
+            this.listarPeriodos();
+            this.sharedService.saveShow("Inativado", "Sucesso!!");
+          },
+          error: (err) => {
+            console.log(err);
+            this.sharedService.warningShow("Ops! Algo Errado!!", "Verifique o Console!");
+          }
+      });
   }
 }

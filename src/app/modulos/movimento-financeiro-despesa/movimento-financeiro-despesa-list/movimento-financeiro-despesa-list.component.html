@@ -1,1 +1,71 @@
-<p>movimento-financeiro-despesa-list works!</p>
+<main class="col-md-12" style="margin-top: 50px;">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-white">
+      <li class="breadcrumb-item"><a routerLink="/">Início</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Lançamentos de despesas</li>
+    </ol>
+  </nav>
+
+  <div class="row mb-4">
+    <div class="col-md">
+      <h1 class="h5 border-left pl-2">Lista de Despesas</h1>
+    </div>
+    <div class="col-md-12 col-lg-12 col-xl-12 d-flex justify-content-end">
+      <button routerLink="desp" class="btn btn-primary float-right" type="button">
+        <i class="fas fa-plus" aria-hidden="true"></i> Nova Despesa
+      </button>
+    </div>
+  </div>
+
+  <div class="row col-12 col-md-12 d-flex justify-content-center align-items-end">
+    <div class="form-group col-md-2">
+      <label for="dataInicial">Data inicial:</label>
+      <input type="date" class="form-control" id="dataInicial" name="dataInicial" >
+    </div>
+    <div class="form-group col-md-2">
+      <label for="dataFinal">Data final:</label>
+      <input type="date" class="form-control" id="dataFinal" name="dataFinal" >
+    </div>
+    <div class="col-md-3 mb-3 d-flex gap-2">
+      <button class="btn btn-secondary" type="button" >
+        <i class="fas fa-search" aria-hidden="true"></i> Buscar
+      </button>
+      <button class="btn btn-outline-secondary" type="button" >Limpar</button>
+    </div>
+  </div>
+
+
+  <hr>
+  <div id="table" class="table-responsive">
+    <table class="table table-borderless">
+      <thead>
+        <tr class="bg-dark text-light">
+          <th>ID</th>
+          <th>Descrição</th>
+          <th>Data da despesa</th>
+          <th>Valor</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <!-- <tbody>
+        @for (despesa of listaDespesas; track despesa.id) {
+          <tr>
+            <td>{{ despesa.id }}</td>
+            <td>{{ despesa.descricaoDespesa }}</td>
+            <td>{{ despesa.dataDespesa | date:'dd/MM/yyyy' }}</td>
+            <td>{{ despesa.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</td>
+            <td>{{ despesa.statusPagamento }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">
+              <div class="alert alert-warning text-center mt-3" role="status">
+                Nenhum lançamento de despesa encontrado.
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody> -->
+    </table>
+  </div>
+</main>

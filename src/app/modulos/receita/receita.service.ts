@@ -17,4 +17,8 @@ export class ReceitaService {
   public listarReceita(): Observable<DescricaoReceita[]> {
     return this.http.get<DescricaoReceita[]>(`${this.api}/receitaAtiva`);
   }
+
+  public inativarReceita(id: number): Observable<DescricaoReceita> {
+    return this.http.delete<DescricaoReceita>(`${this.api}/inativarReceita/${id}`);
+  }
 }

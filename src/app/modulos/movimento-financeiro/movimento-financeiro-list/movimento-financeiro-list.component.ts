@@ -20,17 +20,9 @@ import { FormsModule } from '@angular/forms';
 export class MovimentoFinanceiroListReceitaComponent {
 
   private movimentoFinanceiroService = inject(MovimentoFinanceiroService);
-
   public listaReceitas: MovimentoFinanceiroReceita[] = [];
-  public listaDespesas: MovimentoFinanceiroDespesa[] = [];
-
   public mostrarListaReceita: boolean = false;
-  public mostrarListaDespesa: boolean = false;
-  public mostrarListaResultado: boolean = false;
-
   public somaReceita: number = 0;
-  public somaDespesa: number = 0;
-
   public dataInicial!: string;
   public dataFinal!: string;
 
@@ -42,29 +34,6 @@ export class MovimentoFinanceiroListReceitaComponent {
   }
 
   public recuperarDados(lista: any){
-  }
-
-  public mostrarReceita(){
-    this.mostrarListaReceita = true;
-    this.mostrarListaDespesa = false;
-    this.mostrarListaResultado =  false;
-    this.listarReceitas();
-  }
-
-  public mostrarDespesa(){
-    this.mostrarListaReceita = false;
-    this.mostrarListaDespesa = true;
-    this.mostrarListaResultado =  false;
-  
-  }
-
-  public mostrarResultado(){
-    this.somaReceita = 0;
-    this.somaDespesa = 0;
-    this.mostrarListaReceita = false;
-    this.mostrarListaDespesa = false;    
-    this.mostrarListaResultado =  true;
-    this.listarReceitas();
   }
 
   public listaAvancada(): void {
@@ -83,9 +52,5 @@ export class MovimentoFinanceiroListReceitaComponent {
         });
       }
     )
-  }
-
-  public mostrarResulatado(valorReceita: number, valorDespesa: number): number {
-    return valorReceita - valorDespesa;
   }
 }

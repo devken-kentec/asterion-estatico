@@ -6,19 +6,19 @@
     </ol>
   </nav>
 <div class="row mb-4">
-<div class="col-md">
-    <h1 class="h5 border-left pl-2">
-         Lista de Períodos
-    </h1>
-</div>
-    <div class="col-md-12 col-lg-12 col-xl-12 d-flex justify-content-end">
-        <button routerLink="new" class="btn btn-primary float-right">
-        <i class="fas fa-user-plus"></i> Nova Período
-        </button>
-    </div>
+  <div class="col-md">
+      <h1 class="h5 border-left pl-2">
+          Lista de Períodos
+      </h1>
+  </div>
+  <div class="col-md-12 col-lg-12 col-xl-12 d-flex justify-content-end">
+      <button routerLink="new" class="btn btn-primary float-right">
+      <i class="fas fa-user-plus"></i> Nova Período
+      </button>
+  </div>
 </div>
 <hr>
-  <div id="table" class="table-responsive">
+  <div id="table" class="table-responsive mb-5">
     <table class="table table-borderless">
       <thead>
         <tr class="bg-dark text-light">
@@ -37,7 +37,7 @@
           <td>
             <button (click)="editar(lista.id)" class="btn btn-outline-info btn-sm"><i class="far fa-edit"></i></button>
             @if(lista.id > 0){
-              <button class="btn btn-outline-danger btn-sm" data-toggle="modal" data-target="#staticBackdrop"><i class="fas fa-user-slash"></i></button>
+              <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="pegarId(lista.id)"><i class="fas fa-user-slash"></i></button>
             }
 
           </td>
@@ -54,5 +54,23 @@
       </tbody>
     </table>
   </div>
+</div>
 
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Inativar Período</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Deseja Inativar o registro número: {{idInativar}} ?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Não</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="inativarPeriodo(idInativar)">Sim</button>
+      </div>
+    </div>
+  </div>
 </div>
