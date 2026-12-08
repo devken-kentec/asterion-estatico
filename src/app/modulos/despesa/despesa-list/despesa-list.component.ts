@@ -50,7 +50,7 @@ export class DespesaListComponent {
     this.despesaService.inativarDespesa(id).pipe(take(1)).subscribe({
       next: () => {
         this.listarDespesa();
-        this.sharedService.saveShow('Despesa inativada', 'Sucesso!');
+        this.sharedService.removeShow("Este período foi Inativado", "Muito bem.");
         this.idInativar = 0;
       },
       error: (erro) => {

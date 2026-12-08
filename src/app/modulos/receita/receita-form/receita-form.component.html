@@ -3,7 +3,7 @@
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a routerLink="/">Início</a></li>
-            <li class="breadcrumb-item"><a routerLink="/periodo">Listagem</a></li>
+            <li class="breadcrumb-item"><a routerLink="/receita">Listagem</a></li>
             <li class="breadcrumb-item active" aria-current="page">Cadastro de Receita</li>
         </ol>
     </nav>
@@ -17,9 +17,9 @@
                 </div>
 
                 <div class="form-group col-md-3">
-                    <label for="receita">Receita:</label>
-                    <input type="text" class="form-control" id="periodo" style="text-align: center;"
-                        formControlName="receita" />
+                    <label for="descricao">Descrição da receita:</label>
+                    <input type="text" class="form-control" id="descricao" style="text-align: center;"
+                        formControlName="descricao" />
                 </div>
                 <div class="form-group col-md-2">
                     <label for="status">Status da Receita:</label>
@@ -31,7 +31,8 @@
                 </div>
                 <div class="form-group col-md-6" style="margin-bottom: 50px;">
                     <div class="d-grid gap-2 mt-4">
-                        <button class="btn btn-success btn-gravar" type="button">
+                        <button class="btn btn-success btn-gravar" type="button"
+                        (click)="salvarDescricaoReceita()">
                             Atualizar Receita
                         </button>
                     </div>

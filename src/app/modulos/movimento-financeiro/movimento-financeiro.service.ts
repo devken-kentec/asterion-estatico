@@ -15,7 +15,7 @@ export class MovimentoFinanceiroService {
   constructor() { }
 
   public listarMovimentoFinanceiroReceita(): Observable<MovimentoFinanceiroReceita[]> {
-    return this.http.get<MovimentoFinanceiroReceita[]>(`${this.api}/listaReceita`);
+    return this.http.get<MovimentoFinanceiroReceita[]>(`${this.api}/listarReceita`);
   }
 
   public gravarMovimentoFinanceiroReceita(movimentoFinanceiro: MovimentoFinanceiroReceita): Observable<MovimentoFinanceiroReceita> {

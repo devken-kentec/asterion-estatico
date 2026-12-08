@@ -13,7 +13,7 @@
       </h1>
     </div>
     <div class="col-md-12 col-lg-12 col-xl-12 d-flex justify-content-end">
-      <button routerLink="new" class="btn btn-primary float-right">
+      <button routerLink="rec" class="btn btn-primary float-right">
         <i class="fas fa-user-plus"></i> Nova Receita
       </button>
     </div>
@@ -61,15 +61,17 @@
           </td>
         </tr>
       } @empty {
-        <div class="d-flex justify-content-center mt-3 ml-5">
-          <div class="alert alert-warning" style="width: 800px;" role="alert">
-            A lista de raças esta vazia!
-          </div>
-        </div>
+        <tr>
+            <td colspan="5">
+              <div class="alert alert-warning text-center mt-3" role="status">
+                A lista de períodos está vazia!
+              </div>
+            </td>
+        </tr>
       }
       </tbody>
     </table>
   </div>
-  
+
 
 </div>

@@ -48,7 +48,7 @@ export class ReceitaListComponent {
     this.receitaService.inativarReceita(id).pipe(take(1)).subscribe({
       next: () => {
         this.listarReceita();
-        this.sharedService.saveShow('Receita inativada', 'Sucesso!');
+        this.sharedService.removeShow("Este período foi Inativado", "Muito bem.");
         this.idInativar = 0;
       },
       error: (erro) => {

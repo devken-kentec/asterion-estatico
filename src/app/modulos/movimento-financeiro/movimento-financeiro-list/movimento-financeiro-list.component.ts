@@ -10,7 +10,6 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-movimento-financeiro-list-receita',
   imports: [
     RouterLink,
-    NgClass,
     FormsModule
   ],
   templateUrl: './movimento-financeiro-list.component.html',
@@ -21,13 +20,12 @@ export class MovimentoFinanceiroListReceitaComponent {
 
   private movimentoFinanceiroService = inject(MovimentoFinanceiroService);
   public listaReceitas: MovimentoFinanceiroReceita[] = [];
-  public mostrarListaReceita: boolean = false;
   public somaReceita: number = 0;
   public dataInicial!: string;
   public dataFinal!: string;
 
   ngOnInit(): void {
-    
+    this.listarReceitas();
   }
 
   public editar(id: number){

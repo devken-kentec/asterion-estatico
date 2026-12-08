@@ -20,20 +20,22 @@
   <div class="row col-12 col-md-12 d-flex justify-content-center align-items-end">
     <div class="form-group col-md-2">
       <label for="dataInicial">Data inicial:</label>
-      <input type="date" class="form-control" id="dataInicial" name="dataInicial" >
+      <input type="date" class="form-control" id="dataInicial" name="dataInicial" [(ngModel)]="dataInicial">
     </div>
     <div class="form-group col-md-2">
       <label for="dataFinal">Data final:</label>
-      <input type="date" class="form-control" id="dataFinal" name="dataFinal" >
+      <input type="date" class="form-control" id="dataFinal" name="dataFinal" [(ngModel)]="dataFinal">
     </div>
     <div class="col-md-3 mb-3 d-flex gap-2">
-      <button class="btn btn-secondary" type="button" >
+      <button class="btn btn-secondary" type="button" (click)="listaAvancadaDespesa()">
         <i class="fas fa-search" aria-hidden="true"></i> Buscar
       </button>
-      <button class="btn btn-outline-secondary" type="button" >Limpar</button>
+      <button class="btn btn-outline-secondary" type="button" (click)="limparFiltro()">Limpar</button>
     </div>
   </div>
-
+  @if (erro) {
+    <div class="alert alert-warning" role="alert">{{ erro }}</div>
+  }
 
   <hr>
   <div id="table" class="table-responsive">
@@ -47,7 +49,7 @@
           <th>Status</th>
         </tr>
       </thead>
-      <!-- <tbody>
+      <tbody>
         @for (despesa of listaDespesas; track despesa.id) {
           <tr>
             <td>{{ despesa.id }}</td>
@@ -65,7 +67,7 @@
             </td>
           </tr>
         }
-      </tbody> -->
+      </tbody>
     </table>
   </div>
 </main>

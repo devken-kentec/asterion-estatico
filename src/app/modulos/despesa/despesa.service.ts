@@ -18,6 +18,17 @@ export class DespesaService {
       return this.http.get<DescricaoDespesa[]>(`${this.api}/despesaAtiva`);
     }
 
+    public despesaById(id: number): Observable<DescricaoDespesa> {
+      return this.http.get<DescricaoDespesa>(`${this.api}/editarDespesa/${id}`);
+    }
+
+    public salvarDespesa(descricaoDespesa: DescricaoDespesa): Observable<DescricaoDespesa> {
+      if (descricaoDespesa.id && descricaoDespesa.id > 0) {
+        return this.http.put<DescricaoDespesa>(this.api, descricaoDespesa);
+      }
+      return this.http.post<DescricaoDespesa>(this.api, descricaoDespesa);
+    }
+
     public inativarDespesa(id: number): Observable<DescricaoDespesa> {
       return this.http.delete<DescricaoDespesa>(`${this.api}/inativarDespesa/${id}`);
     }

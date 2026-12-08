@@ -18,7 +18,27 @@ export class ReceitaService {
     return this.http.get<DescricaoReceita[]>(`${this.api}/receitaAtiva`);
   }
 
+  public receitaById(id: number): Observable<DescricaoReceita> {
+    return this.http.get<DescricaoReceita>(`${this.api}/editarReceita/${id}`);
+  }
+
   public inativarReceita(id: number): Observable<DescricaoReceita> {
     return this.http.delete<DescricaoReceita>(`${this.api}/inativarReceita/${id}`);
+  }
+
+  public salvarReceita(descricaoReceita: DescricaoReceita): Observable<DescricaoReceita> {
+      if(descricaoReceita.id && descricaoReceita.id > 0) {
+        return this.alterarReceita(descricaoReceita);
+      } else {
+        return this.cadastrarReceita(descricaoReceita);
+      }
+    }
+
+  private cadastrarReceita(descricaoReceita: DescricaoReceita): Observable<DescricaoReceita> {
+    return this.http.post<DescricaoReceita>(this.api, descricaoReceita)
+  }
+
+  private alterarReceita(descricaoReceita: DescricaoReceita): Observable<DescricaoReceita> {
+    return this.http.put<DescricaoReceita>(this.api, descricaoReceita)
   }
 }

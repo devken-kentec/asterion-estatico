@@ -46,13 +46,13 @@ export class PeriodoListComponent {
   public inativarPeriodo(id: number): void {
       this.periodoService.inativarPeriodo(id).pipe(take(1)).subscribe({
          next: (res) => {
-            console.log(res);
+            //console.log(res);
             this.listarPeriodos();
-            this.sharedService.saveShow("Inativado", "Sucesso!!");
+            this.sharedService.removeShow("Este período foi Inativado", "Muito bem.");
           },
           error: (err) => {
-            console.log(err);
-            this.sharedService.warningShow("Ops! Algo Errado!!", "Verifique o Console!");
+            //console.log(err);
+            this.sharedService.warningShow('Não foi possível inativar a receita', 'Verifique e tente novamente.');
           }
       });
   }
