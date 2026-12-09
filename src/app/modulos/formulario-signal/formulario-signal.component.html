@@ -1,0 +1,32 @@
+<main class="form-page">
+  <header>
+    <span class="eyebrow">DEMONSTRAÇÃO ANGULAR</span>
+    <h1>Formulário com Signal Forms</h1>
+    <p>Exemplo simples com modelo reativo e validação declarativa.</p>
+  </header>
+
+  <form class="form-card" (submit)="enviar($event)" novalidate>
+    <label for="nome">Nome</label>
+    <input id="nome" type="text" autocomplete="name" [formField]="formulario.nome" placeholder="Seu nome">
+    @if (formulario.nome().invalid() && formulario.nome().touched()) {
+      <p class="erro">Informe seu nome.</p>
+    }
+
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="email" [formField]="formulario.email" placeholder="voce@exemplo.com">
+    @if (formulario.email().invalid() && formulario.email().touched()) {
+      <p class="erro">Informe um e-mail válido.</p>
+    }
+
+    <label for="mensagem">Mensagem</label>
+    <textarea id="mensagem" rows="4" [formField]="formulario.mensagem" placeholder="Escreva sua mensagem"></textarea>
+    @if (formulario.mensagem().invalid() && formulario.mensagem().touched()) {
+      <p class="erro">Escreva uma mensagem.</p>
+    }
+
+    <button type="submit">Enviar formulário</button>
+    @if (enviado()) {
+      <p class="sucesso" role="status">Formulário preenchido e enviado com sucesso. Este exemplo ainda não grava os dados em uma API.</p>
+    }
+  </form>
+</main>
